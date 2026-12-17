@@ -1,2 +1,2 @@
 # ztp_ws
-Zero to Production Web Server development
+Zero to Production Email newsletter
