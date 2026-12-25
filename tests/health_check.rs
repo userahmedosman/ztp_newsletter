@@ -69,7 +69,7 @@ fn spawn_app() -> String{
 
     let port = listener.local_addr().unwrap().port();
 
-    let server = ztp_newsletter::run(listener)
+    let server = ztp_newsletter::startup::run(listener)
         .expect("Failed to start server");
     let  _ = tokio::spawn(server);
 

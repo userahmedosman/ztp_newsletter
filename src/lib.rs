@@ -1,4 +1,4 @@
-pub mod configrations;
+pub mod configuration;
 pub mod routes;
 pub mod startup;
 

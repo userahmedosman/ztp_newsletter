@@ -1,6 +1,6 @@
 use std::net::TcpListener;
 use ztp_newsletter::startup::run;
-use ztp_newsletter::configrations::get_configuration;
+use ztp_newsletter::configuration::get_configuration;
 #[tokio::main]
 async fn main() -> std::io::Result<()> {
     // Panic if we can't read configuration
