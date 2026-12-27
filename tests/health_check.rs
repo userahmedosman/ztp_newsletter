@@ -84,9 +84,7 @@ async fn spawn_app() -> TestApp{
     let mut configuration = get_configuration().expect("Failed to read configuration.");
     configuration.database.database_name = Uuid::new_v4().to_string();
     let connection_pool = configure_database(&configuration.database).await;
-
-
-
+    
     let server = ztp_newsletter::startup::run(listener, connection_pool.clone())
         .expect("Failed to start server");
     let  _ = tokio::spawn(server);
