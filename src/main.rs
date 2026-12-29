@@ -1,16 +1,15 @@
 use std::net::TcpListener;
-use env_logger::Env;
 use sqlx::{PgPool};
 use ztp_newsletter::startup::run;
 use ztp_newsletter::configuration::get_configuration;
 use tracing::subscriber::set_global_default;
 use tracing_bunyan_formatter::{BunyanFormattingLayer, JsonStorageLayer};
+use tracing_log::LogTracer;
 use tracing_subscriber::{layer::SubscriberExt, EnvFilter, Registry};
 #[tokio::main]
 async fn main() -> std::io::Result<()> {
-    // We removed the `env_logger` line we had before!
-    // We are falling back to printing all spans at info-level or above
-    // if the RUST_LOG environment variable has not been set.
+    // Redirect all `log`'s events to our subscriber
+    LogTracer::init().expect("Failed to set logger");
     let env_filter = EnvFilter::try_from_default_env()
         .unwrap_or_else(|_| EnvFilter::new("info"));
     let formatting_layer = BunyanFormattingLayer::new(
