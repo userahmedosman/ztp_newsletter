@@ -19,7 +19,7 @@ pub async fn subscribe(
     let query_span = tracing::info_span!("Saving new subscriber details in the database");
 
     match sqlx::query!(r#"INSERT INTO subscriptions (id, email, name, subscribed_at)VALUES ($1, $2, $3, $4)"#,
-Uuid::new_v4(),form.email,form.name,Utc::now())
+    Uuid::new_v4(),form.email,form.name,Utc::now())
         .execute(connection.as_ref())
         // First we attach the instrumentation, then we `.await` it
         .instrument(query_span)
